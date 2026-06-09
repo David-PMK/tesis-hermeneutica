@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis Hermenéutico Asistido por IA - Tesis</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* === Variables y Configuración Base === */
+        :root {
+            --primary-color: #0f172a;
+            --secondary-color: #1e293b;
+            --accent-color: #2563eb;
+            --highlight-color: #eff6ff;
+            --text-color: #334155;
+            --bg-color: #f8fafc;
+            --white: #ffffff;
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        /* === Navegación === */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            z-index: 1000;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* === Encabezado Principal === */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--white);
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            line-height: 1.3;
+            max-width: 1000px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .institution-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .authors-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .author-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.5rem 2.5rem;
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .author-card i {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .author-card h3 {
+            margin: 0;
+            font-size: 1.1rem;
+            color: var(--white);
+        }
+
+        .author-card p {
+            margin: 0.5rem 0 0;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        /* === Contenedor Principal === */
+        main {
+            max-width: 1100px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 0.8rem;
+            margin-top: 0;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        /* === Gráficos e Imágenes === */
+        .figure-container {
+            margin: 2.5rem 0;
+            background-color: #f1f5f9;
+            border: 2px dashed #cbd5e1;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .figure-container:hover {
+            border-color: var(--accent-color);
+            background-color: var(--highlight-color);
+        }
+
+        .image-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+        }
+
+        .image-placeholder i {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .image-placeholder h4 {
+            color: var(--primary-color);
+            margin: 0 0 0.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        .image-placeholder p {
+            font-size: 0.95rem;
+            margin: 0;
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .image-placeholder .file-hint {
+            display: inline-block;
+            margin-top: 1rem;
+            background-color: #e2e8f0;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-family: monospace;
+            color: #0f172a;
+        }
+
+        /* Cuando pongas las imágenes reales, usa esta clase en la etiqueta <img> */
+        .real-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        figcaption {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #475569;
+            font-style: italic;
+        }
+
+        /* === Grid para la Metodología === */
+        .grid-methodology {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .method-card {
+            background-color: var(--highlight-color);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--accent-color);
+            transition: var(--transition);
+        }
+
+        .method-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+
+        .method-card h3 {
+            color: var(--accent-color);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .method-icon {
+            background-color: var(--accent-color);
+            color: var(--white);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        /* === Listas de Resultados === */
+        .results-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .results-list li {
+            position: relative;
+            padding-left: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .results-list li i {
+            position: absolute;
+            left: 0;
+            top: 4px;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+        }
+
+        .highlight {
+            background-color: #fffbeb;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #b45309;
+        }
+
+        /* === Footer === */
+        footer {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            text-align: center;
+            margin: 0;
+            color: #94a3b8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header { padding: 4rem 1rem; }
+            header h1 { font-size: 2rem; }
+            section { padding: 2rem; }
+            nav { flex-wrap: wrap; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#resumen"><i class="fas fa-file-alt"></i> Resumen</a>
+        <a href="#metodologia"><i class="fas fa-project-diagram"></i> Metodología</a>
+        <a href="#resultados"><i class="fas fa-chart-line"></i> Resultados</a>
+        <a href="#conclusiones"><i class="fas fa-lightbulb"></i> Conclusiones</a>
+    </nav>
+
+    <header>
+        <div class="institution-badge">
+            <i class="fas fa-university"></i> Universidad de Cuenca | Facultad de Ingeniería
+        </div>
+        <h1>Análisis hermenéutico asistido por inteligencia artificial para la preservación del patrimonio literario y musical de la región azuaya</h1>
+        
+        <div class="authors-container">
+            <div class="author-card">
+                <i class="fas fa-user-graduate"></i>
+                <h3>Kevin David Pesantez Marquez</h3>
+                <p>Autor</p>
+            </div>
+            <div class="author-card">
+                <i class="fas fa-user-graduate"></i>
+                <h3>Andrés Esteban Zhagüi Gahona</h3>
+                <p>Autor</p>
+            </div>
+            <div class="author-card" style="border-color: rgba(37, 99, 235, 0.5);">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <h3>Jorge Mauricio Espinoza Mejía</h3>
+                <p>Director de Tesis</p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="resumen" class="fade-in">
+            <h2><i class="fas fa-file-signature"></i> Resumen Ejecutivo</h2>
+            <p>
+                Esta tesis presenta el desarrollo y la evaluación integral de una plataforma web unificada de análisis cualitativo asistido por inteligencia artificial. El propósito central de esta investigación es facilitar la preservación del patrimonio literario y musical de la región azuaya.
+            </p>
+            <p>
+                Para lograr esto, se diseñó e implementó un pipeline computacional en cascada que integra el reconocimiento de audio, el filtrado de textos con valor interpretativo, el etiquetado semántico automatizado, y la inyección de contexto a través de grafos de conocimiento dialectales.
+            </p>
+            
+            <figure class="figure-container">
+                <div class="image-placeholder">
+                    <i class="fas fa-sitemap fa-3x"></i>
+                    <h4>Gráfico Sugerido: Diagrama del Pipeline Computacional</h4>
+                    <p><strong>De qué trata:</strong> Este gráfico debe mostrar los 5 módulos en cascada del sistema (Transcripción, Selección de Fragmentos, Clasificación Multietiqueta, Grafo de Conocimiento y Plataforma Web).</p>
+                    <span class="file-hint">Búscalo en la tesis como: "Arquitectura General", "Esquema del Pipeline" o similar.</span>
+                    </div>
+                <figcaption>Figura 1: Diseño del pipeline computacional en cascada para el análisis patrimonial.</figcaption>
+            </figure>
+        </section>
+
+        <section id="metodologia" class="fade-in">
+            <h2><i class="fas fa-cogs"></i> Metodología: Módulos del Sistema</h2>
+            <p>El sistema se fundamenta en un flujo de procesamiento altamente estructurado y dividido en cinco módulos secuenciales:</p>
+            
+            <div class="grid-methodology">
+                <div class="method-card">
+                    <h3><div class="method-icon"><i class="fas fa-microphone-alt"></i></div> 1. Transcripción</h3>
+                    <p>Módulo de extracción de texto mediante modelos de Reconocimiento Automático del Habla (ASR). Se evaluaron Faster-Whisper, Wav2Vec2 y Vosk aplicados sobre relatos orales y líricas, analizando el impacto del preprocesamiento acústico.</p>
+                </div>
+                
+                <div class="method-card">
+                    <h3><div class="method-icon"><i class="fas fa-filter"></i></div> 2. Selección de Textos</h3>
+                    <p>Filtrado basado en XLM-ROBERTa. Extrae únicamente los pasajes que poseen un verdadero valor interpretativo para el análisis del patrimonio, descartando el contenido irrelevante.</p>
+                </div>
+
+                <div class="method-card">
+                    <h3><div class="method-icon"><i class="fas fa-tags"></i></div> 3. Clasificación</h3>
+                    <p>El núcleo semántico. Compara cinco arquitecturas (incluyendo modelos clásicos y grandes LLMs como Qwen2.5) para clasificar los fragmentos en doce categorías lingüísticas especializadas.</p>
+                </div>
+
+                <div class="method-card">
+                    <h3><div class="method-icon"><i class="fas fa-network-wired"></i></div> 4. Grafo Dialectal</h3>
+                    <p>Construido a partir del glosario patrimonial del Azuay para inyectar contexto regional. Consta de vocablos, conceptos unificados y miles de relaciones semánticas interconectadas.</p>
+                </div>
+
+                <div class="method-card">
+                    <h3><div class="method-icon"><i class="fas fa-laptop-code"></i></div> 5. Plataforma Web</h3>
+                    <p>Entorno gráfico unificado que abstrae la complejidad algorítmica de la IA, proveyendo a los investigadores de una herramienta accesible para la gestión del patrimonio inmaterial.</p>
+                </div>
+            </div>
+
+            <figure class="figure-container" style="margin-top: 3rem;">
+                <div class="image-placeholder">
+                    <i class="fas fa-project-diagram fa-3x"></i>
+                    <h4>Gráfico Sugerido: Visualización del Grafo de Conocimiento</h4>
+                    <p><strong>De qué trata:</strong> Una representación visual de los nodos y aristas extraídos del glosario del Patrimonio Cultural Inmaterial del Azuay. Muestra las relaciones semánticas entre términos dialectales.</p>
+                    <span class="file-hint">Búscalo en la tesis como: "Visualización del Grafo RDF", "Nodos del glosario" o similar.</span>
+                </div>
+                <figcaption>Figura 2: Segmento representativo de las conexiones ontológicas en el grafo de conocimiento azuayo.</figcaption>
+            </figure>
+        </section>
+
+        <section id="resultados" class="fade-in">
+            <h2><i class="fas fa-chart-bar"></i> Resultados Destacados</h2>
+            <ul class="results-list">
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    <strong>Dominio en Transcripción:</strong> El modelo Faster-Whisper superó de forma estadísticamente significativa a los demás sistemas ASR probados, registrando una Tasa de Error de Palabra (WER) de tan solo <span class="highlight">21.67%</span> en el dominio de relatos orales.
+                </li>
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    <strong>Desempeño en Clasificación:</strong> El clasificador basado en XLM-ROBERTa empleando mean pooling alcanzó el rendimiento óptimo, obteniendo un macro recall de 0.75 y una métrica de exactitud por subconjunto (subset accuracy) del 50%.
+                </li>
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    <strong>Superioridad frente a Software Comercial:</strong> En pruebas de evaluación extrínseca, el modelo de inteligencia artificial superó estadísticamente la codificación manual/heurística del software comercial estándar de la industria (NVivo 15).
+                </li>
+                <li>
+                    <i class="fas fa-exclamation-circle" style="color: #ea580c;"></i>
+                    <strong>Impacto Inesperado del Grafo:</strong> La inyección del grafo dialectal no mejoró la clasificación de los textos, sino que degradó significativamente el macro recall. Diluyó la señal léxica en categorías dependientes de palabras cortas, aunque estabilizó las dimensiones geográficas.
+                </li>
+                <li>
+                    <i class="fas fa-check-circle"></i>
+                    <strong>Concordancia Experta:</strong> El nivel de acuerdo global medido entre las predicciones del sistema y la validación de los expertos humanos del dominio patrimonial se situó en un 31.74%.
+                </li>
+            </ul>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+                <figure class="figure-container" style="margin: 0;">
+                    <div class="image-placeholder">
+                        <i class="fas fa-chart-column fa-3x"></i>
+                        <h4>Gráfico Sugerido: Desempeño ASR (WER)</h4>
+                        <p><strong>De qué trata:</strong> Gráfico de barras o tabla que compara la Tasa de Error (WER) entre Faster-Whisper, Wav2Vec2 y Vosk.</p>
+                        <span class="file-hint">Busca: "Comparativa WER", "Resultados Transcripción".</span>
+                    </div>
+                    <figcaption>Figura 3: Comparativa de Tasa de Error de Palabra (WER) entre modelos ASR.</figcaption>
+                </figure>
+
+                <figure class="figure-container" style="margin: 0;">
+                    <div class="image-placeholder">
+                        <i class="fas fa-chart-pie fa-3x"></i>
+                        <h4>Gráfico Sugerido: Rendimiento Clasificador Multietiqueta</h4>
+                        <p><strong>De qué trata:</strong> Métrica de desempeño (Macro Recall / Subset Accuracy) de XLM-ROBERTa vs otros modelos (ej. Qwen2.5).</p>
+                        <span class="file-hint">Busca: "Métricas Clasificación", "Macro Recall XLM-R".</span>
+                    </div>
+                    <figcaption>Figura 4: Métricas de desempeño en la clasificación semántica multietiqueta.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="conclusiones" class="fade-in">
+            <h2><i class="fas fa-clipboard-check"></i> Conclusiones y Perspectivas</h2>
+            <p>
+                El trabajo desarrollado permite concluir que el pipeline implementado constituye un prototipo funcional avanzado, demostrando métricas notablemente superiores a las herramientas cualitativas comerciales de adopción actual. El modelo computacional en cascada demostró un desplazamiento positivo generalizado y sistemático en la distribución de los aciertos al enfrentarse a un enfoque basado en patrones léxicos.
+            </p>
+            <p>
+                No obstante, debido a las limitaciones reflejadas en el nivel de acuerdo y la alta subjetividad inherente a las categorías lingüísticas regionales, se determina que la herramienta no tiene como fin reemplazar al analista, sino actuar de manera asistida. Se requiere la supervisión constante por parte de humanos y futuros trabajos orientados específicamente al refinamiento técnico de aquellas categorías minoritarias que resultaron más desafiantes para los modelos.
+            </p>
+
+            <figure class="figure-container">
+                <div class="image-placeholder">
+                    <i class="fas fa-desktop fa-3x"></i>
+                    <h4>Gráfico Sugerido: Captura de la Plataforma Web</h4>
+                    <p><strong>De qué trata:</strong> Una captura de pantalla de la interfaz de usuario final desarrollada para que los investigadores interactúen con los modelos de IA.</p>
+                    <span class="file-hint">Búscalo en la tesis como: "Interfaz de Usuario", "Plataforma Web" o "Dashboard".</span>
+                </div>
+                <figcaption>Figura 5: Vista de la plataforma web unificada para investigadores patrimoniales.</figcaption>
+            </figure>
+        </section>
+    </main>
+
+    <footer>
+        <p><i class="fas fa-graduation-cap"></i> Trabajo de titulación previo a la obtención del título de Ingeniero en Ciencias de la Computación</p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem; color: #94a3b8;"><i class="fas fa-map-marker-alt"></i> Universidad de Cuenca, Ecuador - 2026</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: "0px",
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                        entry.target.style.transition = 'all 0.8s ease-out';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const sections = document.querySelectorAll('.fade-in');
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
